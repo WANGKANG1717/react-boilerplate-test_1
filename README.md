@@ -127,6 +127,60 @@
 </details>
 
 
+### 创建 Pipeline
+
+<details>  
+  <summary>点击展开</summary>
+
+- 点击 "New Item" 创建新项目, 输入项目名称, 选择 "Pipeline", 然后点击 "OK"  
+  ![image.png](/docs/images/create_pipeline.png)
+- 在 "Build Triggers" 中选择 "Poll SCM", 并输入 `* * * * *` 来设置每分钟检查一次代码库的变化  
+  ![image.png](/docs/images/set_scm.png)
+- 在 pipeline 的 script 部分输入以下代码, 请替换 `userRemoteConfigs` 中的 `url`, 然后点击 "Apply"
+  ```bash
+  pipeline {
+    agent any
+    triggers {
+      pollSCM('* * * * *')
+    }  
+    stages {
+      stage('Checkout') {
+        steps {
+          checkout([$class: 'GitSCM', branches: [[name: '*/master']], 
+          userRemoteConfigs: [[url: 'https://gitee.com/dj3619/react-boilerplate-test']]])
+        }
+      }  
+      stage('Test') {
+        steps {
+          sh 'npm ci && npm run test'
+        }
+      }
+      stage('Build') {
+        steps {
+          sh 'npm ci && npm run build'
+        }
+      }
+      stage('Deploy') {
+        steps {
+          sh '''
+            #!/bin/bash
+
+            # 进入项目目录
+            cd $WORKSPACE
+
+            # 停止旧版本的应用(如果正在运行)
+            pm2 stop myapp || true
+
+            # 启动新版本的应用
+            pm2 start npm --name "myapp" -- start
+          '''
+        }
+      } 
+    }
+  }
+</details>
+
+
 ## CICD Guide
 
 ### Gitee Preparation
@@ -218,6 +272,60 @@
   - Go to the "Available" tab and enter "Blue Ocean" in the filter.
   - Select the "Blue Ocean" plugin and click "Install".
 </details>
+
+
+### Setting Up a Pipeline
+
+<details>  
+  <summary>Click to expand</summary>
+
+- Click on "New Item" to create a new project, enter the project name, select "Pipeline", and click "OK"  
+  ![image.png](/docs/images/create_pipeline.png)
+- In the "Build Triggers" section, select "Poll SCM" and enter `* * * * *` to check the repository for changes every minute  
+  ![image.png](/docs/images/set_scm.png)
+- In the script section of the pipeline, enter the following code, replacing the `url` in `userRemoteConfigs`, then click "Apply"  
+  ```bash
+  pipeline {
+    agent any
+    triggers {
+      pollSCM('* * * * *')
+    }  
+    stages {
+      stage('Checkout') {
+        steps {
+          checkout([$class: 'GitSCM', branches: [[name: '*/master']], 
+          userRemoteConfigs: [[url: 'https://gitee.com/dj3619/react-boilerplate-test']]])
+        }
+      }  
+      stage('Test') {
+        steps {
+          sh 'npm ci && npm run test'
+        }
+      }
+      stage('Build') {
+        steps {
+          sh 'npm ci && npm run build'
+        }
+      }
+      stage('Deploy') {
+        steps {
+          sh '''
+            #!/bin/bash
+
+            # Enter the project directory
+            cd $WORKSPACE
+
+            # Stop the old version of the application (if running)
+            pm2 stop myapp || true
+
+            # Start the new version of the application
+            pm2 start npm --name "myapp" -- start
+          '''
+        }
+      } 
+    }
+  }
+</details> 
 
 ---
 
