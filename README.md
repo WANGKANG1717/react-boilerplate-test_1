@@ -2,9 +2,6 @@
 
 <br />
 
-#### Gitee 准备工作
-  - 在 Gitee上新建或者从GitHub 上导入 
-
 <div align="center"><strong>Start your next react project in seconds</strong></div>
 <div align="center">A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices</div>
 
