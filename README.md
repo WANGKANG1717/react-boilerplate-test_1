@@ -49,6 +49,74 @@
   <sub>Created by <a href="https://twitter.com/mxstbr">Max Stoiber</a> and maintained with ❤️ by an amazing <a href="https://github.com/orgs/react-boilerplate/people">team of developers</a>.</sub>
 </div>
 
+## CICD 指南
+
+### Gitee 准备工作
+
+#### 1. 在 Gitee 上新建仓库或者从 GitHub 上导入现有仓库
+  <details>  <summary>点击展开</summary>
+
+  - 点击新建仓库,选择点击导入  ![](/docs/images/create_repo.png)
+
+  - 选择从 URL 导入   - 输入 Git 仓库 URL `https://github.com/react-boilerplate/react-boilerplate`    - 如果仓库名称已存在,请更改仓库名称  - 点击导入
+      ![image.png](/docs/images/import_new_repo.png)
+
+  - 按照提示下载代码,如果第一次配置 SSH,按照提示配置公钥私钥  ![image.png](/docs/images/clone_code.png)
+
+</details>
+
+#### 2. 在 Gitee 个人设置中创建私人令牌
+<details>  <summary>点击展开</summary>
+
+- 在个人设置中点击私人令牌  ![image.png](/docs/images/token.png)
+
+- 点击生成新令牌,选择令牌的权限范围。对于 Jenkins 访问,通常需要如下权限:  - projects: 读取你的项目信息  - pull_requests: 读取和创建合并请求  - hook: 读取和管理 WebHooks
+    ![image.png](/docs/images/generate_token.png)
+
+- 点击"提交"按钮,在弹窗中输入 Gitee 密码,生成令牌。请把令牌复制下来,妥善保存。
+
+- 注意: 令牌只会显示一次,如果丢失,需要重新生成。
+
+</details>
+
+## CICD Guide
+
+### Gitee Preparation
+
+#### 1. Create a new repository on Gitee or import an existing one from GitHub
+
+<details>
+  <summary>Click to expand</summary>
+
+- Click on "New Repository" and select "Import"
+  ![image.png](/docs/images/create_repo.png)
+
+- Choose to import from a URL  - Enter the Git repository URL `https://github.com/react-boilerplate/react-boilerplate`  - If the repository name already exists, please change it  - Click "Import"
+    ![image.png](/docs/images/import_new_repo.png)
+
+- Follow the instructions to download the code. If configuring SSH for the first time, set up the public and private keys as prompted  ![image.png](/docs/images/clone_code.png)
+
+</details>
+
+#### 2. Create a personal access token in Gitee settings
+<details>  <summary>Click to expand</summary>
+
+- Go to personal settings and click on "Personal Access Tokens"  ![image.png](/docs/images/token.png)
+
+- Click "Generate New Token" and select the token scope. For Jenkins access, the following permissions are typically required:  - projects: Read your project information  - pull_requests: Read and create merge requests  - hook: Read and manage WebHooks 
+    ![image.png](/docs/images/generate_token.png)
+
+- Click "Submit", enter your Gitee password in the popup, and generate the token. Please copy and securely store the token.
+
+- Note: The token will only be displayed once. If lost, you will need to regenerate it.
+
+</details>
+
+---
+
+
+
+
 ## Features
 
 <dl>
