@@ -79,6 +79,66 @@
 
 </details>
 
+### Jenkins 准备工作
+
+#### 1. 本地安装初始化 Jenkins
+<details> <summary>点击展开</summary>
+
+- 下载安装 Jenkins
+  - 下载 Jenkins war 安装包
+    - [Jenkins war](http://mirrors.jenkins.io/war-stable/latest/jenkins.war)
+    - Jenkins 可以作为一个独立的应用程序在任何机器上运行, 只需要有 Java 运行环境。
+  - 启动 Jenkins
+    - 在命令行中输入以下命令启动 Jenkins:
+    - `java -jar jenkins.war --httpPort=9090`
+    - 这里指定 Jenkins 运行端口为 9090, 可以根据实际情况进行修改
+  - 从命令行里获取密码, 打开 `http://localhost:9090`, 输入密码
+    - 在浏览器中打开 `http://localhost:9090`, 输入上面获取到的密码, 即可进入 Jenkins 安装配置界面
+    - ![image.png](/docs/images/password.png)
+  - 根据网络情况安装插件, 如果网络条件好, 选择 `Install suggested plugins`, 如果网络不好, 选择 `select plugins to install`, 在里面只选择 `git` 进行安装
+    - ![image.png](/docs/images/custom_plug.png)
+  - 创建 Admin 账户
+    - 插件安装完成后, 就可以进入创建管理员账户的界面了, 输入管理员的用户名、密码、邮箱等信息,
+    - ![image.png](/docs/images/admin.png)
+  - 下一步会进入 Configure Jenkins 的界面, 这里可以配置 Jenkins 的 URL。除非我们需要修改端口, 否则直接保持默认配置即可。点击 "save and finish" 保存完成
+  - 完成配置
+    <details> <summary>点击展开</summary>
+    - ![image.png](/docs/images/completed.png)
+    </details>
+</details>
+
+#### 2. 安装并配置 Gitee 插件
+<details> <summary>点击展开</summary>
+
+- 安装 Gitee 插件
+  - 在 Jenkins 主页, 点击 "Manage Jenkins"。
+  - 点击 "Manage Plugins"。
+  - 点击 "Available" 标签, 然后在过滤器中输入 "Gitee"。
+  - 勾选 "Gitee" 插件, 然后点击 "Install" 按钮。
+- 配置 Gitee 插件
+  - 在 Jenkins 的主页, 点击 "Manage Jenkins"。在管理页面, 点击 Configure 中的 System
+  - 滚动页面, 到 "Gitee Plugin Configuration" 部分。
+  - 在 "Gitee Host URL" 字段, 输入 `https://gitee.com`
+  - 点击 "Add" 按钮, 选择 "Gitee API Token"。
+  - 在 "API Token" 字段, 输入你在步骤 1 中生成的私人令牌。
+  - ![image.png](/docs/images/gitee_token.png)
+  - 在 "ID" 字段, 输入一个唯一的标识符, 如 "gitee-token"。这个 ID 将在 Jenkins 的其他部分用于引用这个令牌。
+  - 点击 "Add" 按钮
+  - 点击 "Test Connection" 按钮, 测试 Jenkins 是否可以使用这个令牌连接到 Gitee。如果一切正常, 你会看到 "Success" 的信息
+  - 点击 "Save" 按钮, 保存 Jenkins 的全局配置
+</details>
+
+#### 3. 安装 Blue Ocean 插件
+<details> <summary>点击展开</summary>
+
+- Blue Ocean 是 Jenkins 的一个新的用户界面, 提供了更加现代和友好的界面
+  - 在 Jenkins 主页, 点击 "Manage Jenkins"。
+  - 点击 "Manage Plugins"。
+  - 点击 "Available" 标签, 然后在过滤器中输入 "Blue Ocean"。
+  - 勾选 "Blue Ocean" 插件, 然后点击 "Install" 按钮。
+</details>
+
+
 ## CICD Guide
 
 ### Gitee Preparation
@@ -110,6 +170,65 @@
 
 - Note: The token will only be displayed once. If lost, you will need to regenerate it.
 
+</details>
+
+### Jenkins Preparation
+
+#### 1. Local Installation and Initialization of Jenkins
+<details> <summary>Click to expand</summary>
+
+- Install Jenkins
+  - Download the Jenkins war package
+    - [Jenkins war](http://mirrors.jenkins.io/war-stable/latest/jenkins.war)
+    - Jenkins can run as a standalone application on any machine with a Java runtime environment.
+  - Start Jenkins
+    - Run the following command in the command line to start Jenkins:
+    - `java -jar jenkins.war --httpPort=9090`
+    - This specifies that Jenkins will run on port 9090, but you can change it as needed.
+  - Obtain the initial admin password from the command line and open `http://localhost:9090`, entering the password
+    - Open `http://localhost:9090` in your browser and enter the obtained password to access the Jenkins setup page
+    - ![image.png](/docs/images/password.png)
+  - Install plugins based on your network conditions. If the network is good, choose `Install suggested plugins`. If not, select `select plugins to install` and only install `git`.
+    - ![image.png](/docs/images/custom_plug.png)
+  - Create an Admin account
+    - After plugin installation, create the admin account by entering a username, password, email, etc.
+    - ![image.png](/docs/images/admin.png)
+  - Configure Jenkins URL in the next step. Unless you need to change the port, keep the default configuration and click "save and finish".
+  - Complete the setup
+    <details> <summary>Click to expand</summary>
+    - ![image.png](/docs/images/completed.png)
+    </details>
+</details>
+
+#### 2. Install and Configure the Gitee Plugin
+<details> <summary>Click to expand</summary>
+
+- Install the Gitee Plugin
+  - On the Jenkins homepage, click "Manage Jenkins".
+  - Click "Manage Plugins".
+  - Go to the "Available" tab and enter "Gitee" in the filter.
+  - Select the "Gitee" plugin and click "Install".
+- Configure the Gitee Plugin
+  - On the Jenkins homepage, click "Manage Jenkins". In the management page, click Configure System
+  - Scroll to the "Gitee Plugin Configuration" section.
+  - Enter `https://gitee.com` in the "Gitee Host URL" field.
+  - Click "Add" and select "Gitee API Token".
+  - Enter the personal access token generated in Step 1 in the "API Token" field.
+  - ![image.png](/docs/images/gitee_token.png)
+  - Enter a unique identifier, such as "gitee-token", in the "ID" field. This ID will be used in other parts of Jenkins to reference this token.
+  - Click "Add".
+  - Click "Test Connection" to ensure Jenkins can connect to Gitee using the token. If successful, you will see a "Success" message.
+  - Click "Save" to save the global Jenkins configuration.
+</details>
+
+#### 3. Install the Blue Ocean Plugin
+<details> <summary>Click to expand</summary>
+
+- Blue Ocean is a new Jenkins interface that provides a more modern and user-friendly experience.
+  - On the Jenkins homepage, click "Manage Jenkins".
+  - Click "Manage Plugins".
+  - Go to the "Available" tab and enter "Blue Ocean" in the filter.
+  - Select the "Blue Ocean" plugin and click "Install".
 </details>
 
 ---
