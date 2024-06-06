@@ -8,18 +8,6 @@
 <br />
 
 <div align="center">
-  <!-- Dependency Status -->
-  <a href="https://david-dm.org/react-boilerplate/react-boilerplate">
-    <img src="https://david-dm.org/react-boilerplate/react-boilerplate.svg" alt="Dependency Status" />
-  </a>
-  <!-- devDependency Status -->
-  <a href="https://david-dm.org/react-boilerplate/react-boilerplate#info=devDependencies">
-    <img src="https://david-dm.org/react-boilerplate/react-boilerplate/dev-status.svg" alt="devDependency Status" />
-  </a>
-  <!-- Build Status -->
-  <a href="https://travis-ci.org/react-boilerplate/react-boilerplate">
-    <img src="https://travis-ci.org/react-boilerplate/react-boilerplate.svg" alt="Build Status" />
-  </a>
   <!-- Test Coverage -->
   <a href="https://coveralls.io/r/react-boilerplate/react-boilerplate">
     <img src="https://coveralls.io/repos/github/react-boilerplate/react-boilerplate/badge.svg" alt="Test Coverage" />
@@ -214,7 +202,7 @@
   - Enter `https://gitee.com` in the "Gitee Host URL" field.
   - Click "Add" and select "Gitee API Token".
   - Enter the personal access token generated in Step 1 in the "API Token" field.
-  - ![image.png](/docs/images/gitee_token.png)
+  - ![image.png](../assets/image_1717667023419_0.png)
   - Enter a unique identifier, such as "gitee-token", in the "ID" field. This ID will be used in other parts of Jenkins to reference this token.
   - Click "Add".
   - Click "Test Connection" to ensure Jenkins can connect to Gitee using the token. If successful, you will see a "Success" message.
