@@ -21,7 +21,7 @@ describe('formatTranslationMessages', () => {
     const result = formatTranslationMessages('', esTranslationMessages);
 
     expect(result).toEqual({
-      message1: 'mensaje predeterminado',
+      message1: 'mensaje predeterminadosssss',
       message2: 'default message 2',
     });
   });
