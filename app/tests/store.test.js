@@ -38,6 +38,7 @@ describe('configureStore params', () => {
     window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ = () => compose;
     configureStore(undefined, browserHistory);
     expect(compose).toHaveBeenCalled();
+    System.out.print("hello world");
     /* eslint-enable */
   });
 });
